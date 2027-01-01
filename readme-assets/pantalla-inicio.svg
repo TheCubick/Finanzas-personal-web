@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 200" width="630" height="200" role="img" aria-labelledby="titulo">
+  <title id="titulo">Pantalla Inicio: Saldo, ingresos y egresos del mes, metas de ahorro y plan quincenal.</title>
+  
+  
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <rect x="1" y="1" width="628" height="198" rx="24" fill="#064E3B" stroke="#1C7A55" stroke-width="2"/>
+    <circle cx="570" cy="20" r="90" fill="#A7F3D0" fill-opacity="0.05"/>
+    <circle cx="64" cy="64" r="34" fill="#A7F3D0"/>
+    <g transform="translate(45 45) scale(1.58)" fill="#064E3B"><path d="M12 3 3 10.5V21h6.5v-6h5v6H21V10.5z"/></g>
+    <text x="120" y="62" font-size="30" font-weight="800" fill="#ECFDF5">Inicio</text>
+    <text x="120" y="94" font-size="19" fill="#A7F3D0">Saldo, ingresos y egresos del mes,</text>
+    <text x="120" y="120" font-size="19" fill="#A7F3D0">metas de ahorro y plan quincenal.</text>
+    <rect x="32" y="148" width="77" height="32" rx="16" fill="#A7F3D0" fill-opacity="0.14" stroke="#A7F3D0" stroke-opacity="0.4"/>
+    <text x="70.5" y="169" text-anchor="middle" font-size="15" font-weight="600" fill="#D1FAE5">Saldo</text>
+    <rect x="119" y="148" width="95" height="32" rx="16" fill="#A7F3D0" fill-opacity="0.14" stroke="#A7F3D0" stroke-opacity="0.4"/>
+    <text x="166.5" y="169" text-anchor="middle" font-size="15" font-weight="600" fill="#D1FAE5">Gráfica</text>
+    <rect x="224" y="148" width="77" height="32" rx="16" fill="#A7F3D0" fill-opacity="0.14" stroke="#A7F3D0" stroke-opacity="0.4"/>
+    <text x="262.5" y="169" text-anchor="middle" font-size="15" font-weight="600" fill="#D1FAE5">Metas</text>
+    <rect x="311" y="148" width="86" height="32" rx="16" fill="#A7F3D0" fill-opacity="0.14" stroke="#A7F3D0" stroke-opacity="0.4"/>
+    <text x="354" y="169" text-anchor="middle" font-size="15" font-weight="600" fill="#D1FAE5">Deudas</text>
+  </g>
+</svg>

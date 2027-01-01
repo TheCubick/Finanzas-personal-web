@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/*
+ * Sistema de diseño (Material Design 3 adaptado a la paleta del Excel).
+ * Todo color, forma, sombra, tipografía y movimiento sale de estos tokens;
+ * no se usan valores sueltos en los componentes. Grilla base: 4 px (escala de Tailwind).
+ */
+@theme {
+  /* Se elimina la paleta por defecto: solo existen los tokens del proyecto. */
+  --color-*: initial;
+
+  /* Marca */
+  --color-primario: #115e38;
+  --color-primario-oscuro: #064e3b;
+  --color-sobre-primario: #ffffff;
+  --color-menta: #a7f3d0;
+  --color-menta-suave: #d1fae5;
+
+  /* Egresos, deudas y errores */
+  --color-peligro: #dc2626;
+  --color-peligro-texto: #b91c1c;
+  --color-peligro-suave: #fee2e2;
+  --color-sobre-peligro: #ffffff;
+
+  /* Superficies */
+  --color-fondo: #f8fafc;
+  --color-superficie: #ffffff;
+  --color-superficie-variante: #e8edf3;
+  --color-velo: rgb(15 23 42 / 0.4);
+
+  /* Texto y líneas */
+  --color-tinta: #0f172a;
+  --color-tinta-suave: #5b6b82;
+  --color-borde: #e2e8f0; /* separadores decorativos */
+  --color-contorno: #8190a5; /* bordes de controles: contraste >= 3:1 */
+
+  /* Estados y avisos */
+  --color-deshabilitado: #e2e8f0;
+  --color-sobre-deshabilitado: #5b6b82;
+  --color-aviso-suave: #fef3c7;
+  --color-sobre-aviso: #78350f;
+  --color-snackbar: #1e293b;
+  --color-sobre-snackbar: #f8fafc;
+
+  /* Formas */
+  --radius-chip: 0.5rem;
+  --radius-campo: 0.75rem;
+  --radius-tarjeta: 1rem;
+  --radius-hoja: 1.75rem;
+
+  /* Elevación (sutil) */
+  --shadow-nivel-1: 0 1px 2px rgb(15 23 42 / 0.12), 0 1px 3px 1px rgb(15 23 42 / 0.08);
+  --shadow-nivel-2: 0 1px 2px rgb(15 23 42 / 0.12), 0 2px 6px 2px rgb(15 23 42 / 0.1);
+
+  /* Tipografía (las demás escalas son las de Tailwind) */
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", Roboto, sans-serif;
+  --text-etiqueta-pequena: 0.6875rem;
+  --text-etiqueta-pequena--line-height: 1rem;
+  --text-titular-medio: 1.75rem;
+  --text-titular-medio--line-height: 2.25rem;
+
+  /* Curvas de movimiento estándar de Material Design 3 */
+  --ease-estandar: cubic-bezier(0.2, 0, 0, 1);
+  --ease-entrada: cubic-bezier(0, 0, 0, 1);
+  --ease-salida: cubic-bezier(0.3, 0, 1, 1);
+
+  /* Animaciones: solo transform y opacity (aceleradas por hardware) */
+  --animate-aparecer: aparecer 200ms linear;
+  --animate-subir: subir 300ms var(--ease-entrada);
+  --animate-entrar-aviso: entrar-aviso 250ms var(--ease-entrada);
+  --animate-girar: girar 800ms linear infinite;
+  --animate-pulso: pulso 1.6s var(--ease-estandar) infinite;
+
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes subir {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes entrar-aviso {
+    from {
+      opacity: 0;
+      transform: translateY(-1rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes girar {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes pulso {
+    50% {
+      opacity: 0.5;
+    }
+  }
+}
+
+/* Safe areas (notch, barra de gestos) expresadas con la grilla de 4 px */
+@utility area-segura-superior {
+  padding-top: calc(env(safe-area-inset-top) + var(--spacing) * 5);
+}
+@utility area-segura-inferior {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@utility contenido-inferior {
+  padding-bottom: calc(env(safe-area-inset-bottom) + var(--spacing) * 24);
+}
+
+html,
+body,
+#raiz {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  touch-action: manipulation;
+}
+
+/* 16 px mínimo: evita el zoom automático de Safari al enfocar un campo */
+input,
+select {
+  font-size: 1rem;
+}
+
+/* Foco visible, coherente en todos los controles (teclado y lector de pantalla) */
+:focus-visible {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 2px;
+}
+
+.numero {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safari iOS centra el valor de los campos de fecha; se alinea a la izquierda como el resto. */
+input[type="date"] {
+  text-align: left;
+}
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+/* Preferencia de movimiento reducido del sistema */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

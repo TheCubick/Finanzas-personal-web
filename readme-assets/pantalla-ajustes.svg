@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 200" width="630" height="200" role="img" aria-labelledby="titulo">
+  <title id="titulo">Pantalla Ajustes: Gastos fijos, conceptos, saldo, meta de ahorro y deudas a tu medida.</title>
+  
+  
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <rect x="1" y="1" width="628" height="198" rx="24" fill="#064E3B" stroke="#1C7A55" stroke-width="2"/>
+    <circle cx="570" cy="20" r="90" fill="#A7F3D0" fill-opacity="0.05"/>
+    <circle cx="64" cy="64" r="34" fill="#A7F3D0"/>
+    <g transform="translate(45 45) scale(1.58)" fill="#064E3B"><path d="M4 6h9v2H4zm13 0h3v2h-3zM4 16h3v2H4zm7 0h9v2h-9z"/><circle cx="15" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></g>
+    <text x="120" y="62" font-size="30" font-weight="800" fill="#ECFDF5">Ajustes</text>
+    <text x="120" y="94" font-size="19" fill="#A7F3D0">Gastos fijos, conceptos, saldo, meta</text>
+    <text x="120" y="120" font-size="19" fill="#A7F3D0">de ahorro y deudas a tu medida.</text>
+    <rect x="32" y="148" width="140" height="32" rx="16" fill="#A7F3D0" fill-opacity="0.14" stroke="#A7F3D0" stroke-opacity="0.4"/>
+    <text x="102" y="169" text-anchor="middle" font-size="15" font-weight="600" fill="#D1FAE5">Gastos fijos</text>
+    <rect x="182" y="148" width="113" height="32" rx="16" fill="#A7F3D0" fill-opacity="0.14" stroke="#A7F3D0" stroke-opacity="0.4"/>
+    <text x="238.5" y="169" text-anchor="middle" font-size="15" font-weight="600" fill="#D1FAE5">Conceptos</text>
+    <rect x="305" y="148" width="86" height="32" rx="16" fill="#A7F3D0" fill-opacity="0.14" stroke="#A7F3D0" stroke-opacity="0.4"/>
+    <text x="348" y="169" text-anchor="middle" font-size="15" font-weight="600" fill="#D1FAE5">Deudas</text>
+  </g>
+</svg>

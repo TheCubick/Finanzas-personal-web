@@ -1,0 +1,29 @@
+node_modules
+dist
+.env
+.env.local
+.env.*.local
+.vercel
+*.log
+
+# Herramientas locales
+.playwright-mcp
+
+# Cualquier variante de entorno (el ejemplo sí se versiona)
+.env*
+!.env.example
+.vercel
+.supabase
+supabase/.temp
+supabase/.branches
+*.pem
+*.key
+
+# Carpetas
+.claude/
+.vscode/
+supabase/
+docs/
+
+# Archivos
+CLAUDE.md
