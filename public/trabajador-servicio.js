@@ -1,6 +1,6 @@
 // Service worker básico: permite abrir la app en pantalla completa y sin conexión
 // (solo la interfaz). Los datos de Supabase nunca se guardan en caché.
-const VERSION_CACHE = 'finanzas-v1'
+const VERSION_CACHE = 'ahorrita-v1'
 // Los servidores pueden responder con 'Vary: Origin'; para archivos estáticos propios se ignora.
 const OPCIONES_BUSQUEDA = { ignoreVary: true }
 const ARCHIVOS_BASE = [

@@ -8,6 +8,7 @@ import {
   TIPO_EGRESO,
   TIPO_INGRESO,
 } from '../constantes'
+import { usarIdioma } from '../i18n/ContextoIdioma'
 import { interpretarMonto, obtenerFechaHoy } from '../utils/formato'
 import { describirError } from '../utils/errores'
 
@@ -19,6 +20,7 @@ export const CATEGORIA_PREDETERMINADA_EGRESO = 'Variables'
  */
 export function usarFormularioMovimiento({ valorInicial, alEnviar, alEliminar, reiniciarAlGuardar }) {
   const { catalogos, gastosFijos, deudas, movimientos, ingresoQuincenal, mostrarAviso } = usarFinanzas()
+  const { t } = usarIdioma()
   const esEdicion = Boolean(valorInicial)
 
   const [tipo, setTipo] = useState(valorInicial?.tipo ?? TIPO_EGRESO)
@@ -143,21 +145,21 @@ export function usarFormularioMovimiento({ valorInicial, alEnviar, alEliminar, r
   const montoValido = Number.isFinite(montoNumerico) && montoNumerico > 0
 
   const erroresReales = {
-    concepto: requiereConcepto && concepto === '' ? 'Elige un concepto de la lista.' : null,
-    fecha: fecha === '' ? 'Elige una fecha.' : null,
+    concepto: requiereConcepto && concepto === '' ? t('registrar.error_concepto') : null,
+    fecha: fecha === '' ? t('registrar.error_fecha') : null,
     monto:
       monto.trim() === ''
-        ? 'Escribe el monto.'
+        ? t('registrar.error_monto_vacio')
         : montoValido
           ? null
-          : 'Escribe un monto mayor que 0, por ejemplo 150.50.',
+          : t('registrar.error_monto_mayor'),
   }
   const errores = {}
   for (const campo of Object.keys(erroresReales)) {
     errores[campo] = tocados[campo] || intentoEnvio ? erroresReales[campo] : null
   }
 
-  const marcarTocado = (campo) => setTocados((t) => ({ ...t, [campo]: true }))
+  const marcarTocado = (campo) => setTocados((previos) => ({ ...previos, [campo]: true }))
 
   function enfocarPrimerError() {
     if (erroresReales.concepto) refConcepto.current?.focus()
@@ -192,7 +194,7 @@ export function usarFormularioMovimiento({ valorInicial, alEnviar, alEliminar, r
         setIntentoEnvio(false)
       }
     } catch (error) {
-      mostrarAviso(describirError(error, 'No se pudo guardar el movimiento. Inténtalo de nuevo.'), 'error')
+      mostrarAviso(describirError(error, t('registrar.error_guardar')), 'error')
     } finally {
       setGuardando(false)
     }
@@ -203,7 +205,7 @@ export function usarFormularioMovimiento({ valorInicial, alEnviar, alEliminar, r
     try {
       await alEliminar()
     } catch (error) {
-      mostrarAviso(describirError(error, 'No se pudo eliminar el movimiento. Inténtalo de nuevo.'), 'error')
+      mostrarAviso(describirError(error, t('registrar.error_eliminar')), 'error')
       setGuardando(false)
     }
   }

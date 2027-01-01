@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 200" width="630" height="200" role="img" aria-labelledby="titulo">
+  <title id="titulo">Log: An income or expense in a few taps, with your most used items first.</title>
+  
+  
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <rect x="1" y="1" width="628" height="198" rx="24" fill="#064E3B" stroke="#1C7A55" stroke-width="2"/>
+    <circle cx="570" cy="20" r="90" fill="#A7F3D0" fill-opacity="0.05"/>
+    <circle cx="64" cy="64" r="34" fill="#A7F3D0"/>
+    <g transform="translate(45 45) scale(1.58)" fill="#064E3B"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z"/></g>
+    <text x="120" y="62" font-size="30" font-weight="800" fill="#ECFDF5">Log</text>
+    <text x="120" y="94" font-size="19" fill="#A7F3D0">An income or expense in a few taps,</text>
+    <text x="120" y="120" font-size="19" fill="#A7F3D0">with your most used items first.</text>
+    <rect x="32" y="148" width="86" height="32" rx="16" fill="#A7F3D0" fill-opacity="0.14" stroke="#A7F3D0" stroke-opacity="0.4"/>
+    <text x="75" y="169" text-anchor="middle" font-size="15" font-weight="600" fill="#D1FAE5">Income</text>
+    <rect x="128" y="148" width="95" height="32" rx="16" fill="#A7F3D0" fill-opacity="0.14" stroke="#A7F3D0" stroke-opacity="0.4"/>
+    <text x="175.5" y="169" text-anchor="middle" font-size="15" font-weight="600" fill="#D1FAE5">Expense</text>
+    <rect x="233" y="148" width="104" height="32" rx="16" fill="#A7F3D0" fill-opacity="0.14" stroke="#A7F3D0" stroke-opacity="0.4"/>
+    <text x="285" y="169" text-anchor="middle" font-size="15" font-weight="600" fill="#D1FAE5">Payments</text>
+  </g>
+</svg>

@@ -1,8 +1,8 @@
 {
-  "name": "Finanzas personales",
-  "short_name": "Finanzas",
-  "description": "Registra ingresos, egresos, deudas y tu meta de ahorro.",
-  "lang": "es-MX",
+  "name": "Ahorrita",
+  "short_name": "Ahorrita",
+  "description": "Track your income, spending, debts and savings goals. Save a little, grow a lot.",
+  "lang": "en",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

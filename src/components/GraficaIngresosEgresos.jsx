@@ -1,3 +1,4 @@
+import { usarIdioma } from '../i18n/ContextoIdioma'
 import { formatearMoneda } from '../utils/formato'
 
 const ANCHO = 320
@@ -13,6 +14,7 @@ const SEPARACION_BARRAS = 3
  * El estado vacío lo resuelve quien la usa.
  */
 export default function GraficaIngresosEgresos({ meses }) {
+  const { t, etiquetaDato } = usarIdioma()
   const maximo = Math.max(...meses.flatMap((m) => [m.ingresos, m.egresos]), 1)
   const altoUtil = ALTO - MARGEN_SUPERIOR - MARGEN_INFERIOR
   const base = ALTO - MARGEN_INFERIOR
@@ -20,9 +22,12 @@ export default function GraficaIngresosEgresos({ meses }) {
   const anchoBarra = Math.min(ANCHO_MAXIMO_BARRA, anchoGrupo * 0.3)
   const altura = (valor) => (valor / maximo) * altoUtil
   const descripcion = meses
-    .map(
-      (m) =>
-        `${m.mes}: ingresos ${formatearMoneda(m.ingresos)}, egresos ${formatearMoneda(m.egresos)}`,
+    .map((m) =>
+      t('grafica.mes', {
+        mes: etiquetaDato(m.mes),
+        ingresos: formatearMoneda(m.ingresos),
+        egresos: formatearMoneda(m.egresos),
+      }),
     )
     .join('. ')
 
@@ -32,7 +37,7 @@ export default function GraficaIngresosEgresos({ meses }) {
         viewBox={`0 0 ${ANCHO} ${ALTO}`}
         className="w-full"
         role="img"
-        aria-label={`Ingresos contra egresos por mes. ${descripcion}`}
+        aria-label={t('grafica.aria', descripcion)}
       >
         <line x1="0" x2={ANCHO} y1={base} y2={base} className="stroke-borde" />
         <text x="0" y="9" className="fill-tinta-suave text-xs">
@@ -64,7 +69,7 @@ export default function GraficaIngresosEgresos({ meses }) {
                 textAnchor="middle"
                 className="fill-tinta-suave text-xs"
               >
-                {m.mes.slice(0, 3)}
+                {etiquetaDato(m.mes).slice(0, 3)}
               </text>
             </g>
           )
@@ -72,10 +77,10 @@ export default function GraficaIngresosEgresos({ meses }) {
       </svg>
       <div className="mt-1 flex justify-center gap-6 text-xs font-medium text-tinta-suave">
         <span className="flex items-center gap-2">
-          <span className="size-3 rounded-full bg-primario" /> Ingresos
+          <span className="size-3 rounded-full bg-primario" /> {t('grafica.ingresos')}
         </span>
         <span className="flex items-center gap-2">
-          <span className="size-3 rounded-full bg-peligro" /> Egresos
+          <span className="size-3 rounded-full bg-peligro" /> {t('grafica.egresos')}
         </span>
       </div>
     </div>

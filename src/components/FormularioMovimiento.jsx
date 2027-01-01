@@ -4,12 +4,8 @@ import Fichas from './Fichas'
 import SelectorSegmentado from './SelectorSegmentado'
 import { usarFormularioMovimiento } from '../context/usarFormularioMovimiento'
 import { TIPO_EGRESO, TIPO_INGRESO } from '../constantes'
+import { usarIdioma } from '../i18n/ContextoIdioma'
 import { formatearMoneda } from '../utils/formato'
-
-const OPCIONES_TIPO = [
-  { valor: TIPO_INGRESO, etiqueta: 'Ingreso' },
-  { valor: TIPO_EGRESO, etiqueta: 'Egreso', color: 'peligro' },
-]
 
 const NINGUNA_DEUDA = 'Ninguna'
 const CONCEPTOS_VISIBLES = 5
@@ -38,26 +34,33 @@ export default function FormularioMovimiento({
   textoBoton,
   alEliminar,
   reiniciarAlGuardar = false,
+  accionFija = false,
 }) {
+  const { t, etiquetaDato } = usarIdioma()
+  const opcionesTipo = [
+    { valor: TIPO_INGRESO, etiqueta: t('registrar.ingreso') },
+    { valor: TIPO_EGRESO, etiqueta: t('registrar.egreso'), color: 'peligro' },
+  ]
   const f = usarFormularioMovimiento({ valorInicial, alEnviar, alEliminar, reiniciarAlGuardar })
   const tonoTipo = f.tipo === TIPO_EGRESO ? 'peligro' : 'primario'
 
   return (
     <form onSubmit={f.enviar} noValidate className="space-y-5">
       <SelectorSegmentado
-        opciones={OPCIONES_TIPO}
+        opciones={opcionesTipo}
         valor={f.tipo}
         alCambiar={f.cambiarTipo}
-        etiquetaAccesible="Tipo de movimiento"
+        etiquetaAccesible={t('registrar.tipo')}
       />
 
-      <Grupo id="titulo-categoria" titulo={f.tipo === TIPO_INGRESO ? 'Origen' : 'Categoría'}>
+      <Grupo id="titulo-categoria" titulo={f.tipo === TIPO_INGRESO ? t('registrar.origen') : t('registrar.categoria')}>
         <Fichas
           opciones={f.categorias}
           valor={f.categoria}
           alCambiar={(c) => f.cambiarCategoria(c)}
-          etiquetaAccesible="Categoría"
+          etiquetaAccesible={t('registrar.categoria')}
           tono={tonoTipo}
+          etiquetar={etiquetaDato}
         />
       </Grupo>
 
@@ -70,14 +73,15 @@ export default function FormularioMovimiento({
           className="scroll-mt-4 outline-none"
         >
           <p id="titulo-concepto" className="mb-2 text-sm font-medium text-tinta-suave">
-            Concepto
+            {t('registrar.concepto')}
           </p>
           <Fichas
             opciones={f.conceptos}
             valor={f.concepto}
             alCambiar={f.cambiarConcepto}
-            etiquetaAccesible="Concepto"
+            etiquetaAccesible={t('registrar.concepto')}
             tono={tonoTipo}
+            etiquetar={etiquetaDato}
             limite={CONCEPTOS_VISIBLES}
           />
           {f.errores.concepto && (
@@ -89,17 +93,18 @@ export default function FormularioMovimiento({
       )}
 
       {f.esDeuda && f.deudas.length > 0 && (
-        <Grupo id="titulo-deuda" titulo="Abonar a">
+        <Grupo id="titulo-deuda" titulo={t('registrar.abonar_a')}>
           <Fichas
             opciones={[...f.deudas.map((d) => d.nombre), NINGUNA_DEUDA]}
             valor={f.deudaElegida?.nombre ?? NINGUNA_DEUDA}
             alCambiar={(nombre) => f.setDeudaId(f.deudas.find((d) => d.nombre === nombre)?.id ?? null)}
-            etiquetaAccesible="Deuda a la que se abona"
+            etiquetaAccesible={t('registrar.deuda_aria')}
             tono="peligro"
+            etiquetar={etiquetaDato}
           />
           {f.deudaElegida && (
             <p className="mt-1 text-xs text-tinta-suave">
-              Pendiente: {formatearMoneda(f.deudaElegida.saldo_pendiente)}
+              {t('registrar.pendiente', formatearMoneda(f.deudaElegida.saldo_pendiente))}
             </p>
           )}
         </Grupo>
@@ -107,7 +112,7 @@ export default function FormularioMovimiento({
 
       {/* La fecha va antes del monto: así "Guardar" queda justo debajo del campo que abre el teclado. */}
       <Campo
-        etiqueta="Fecha"
+        etiqueta={t('registrar.fecha')}
         type="date"
         valor={f.fecha}
         alCambiar={f.setFecha}
@@ -118,7 +123,7 @@ export default function FormularioMovimiento({
       />
 
       <Campo
-        etiqueta="Monto"
+        etiqueta={t('registrar.monto')}
         prefijo="$"
         tamano="grande"
         inputMode="decimal"
@@ -136,7 +141,7 @@ export default function FormularioMovimiento({
       {f.confirmandoEliminar ? (
         <div role="alertdialog" aria-labelledby="titulo-confirmar" className="space-y-3 rounded-tarjeta bg-peligro-suave p-4">
           <p id="titulo-confirmar" className="text-sm font-medium text-peligro-texto">
-            ¿Eliminar este movimiento? Se revertirá su efecto en saldo, ahorro y deudas.
+            {t('registrar.confirmar_eliminar')}
           </p>
           <div className="flex gap-2">
             <Boton
@@ -145,7 +150,7 @@ export default function FormularioMovimiento({
               onClick={() => f.setConfirmandoEliminar(false)}
               autoFocus
             >
-              Cancelar
+              {t('comun.cancelar')}
             </Boton>
             <Boton
               variante="destructivo-solido"
@@ -153,18 +158,21 @@ export default function FormularioMovimiento({
               cargando={f.guardando}
               onClick={f.eliminar}
             >
-              Sí, eliminar
+              {t('registrar.si_eliminar')}
             </Boton>
           </div>
         </div>
       ) : (
         <>
-          <Boton tipo="submit" anchoCompleto cargando={f.guardando}>
-            {f.guardando ? 'Guardando…' : textoBoton}
-          </Boton>
+          {/* Con accionFija, "Guardar" se queda visible encima de la barra inferior mientras se llena el formulario. */}
+          <div className={accionFija ? 'sticky z-10 -mx-4 bg-fondo px-4 py-3 sobre-navegacion' : ''}>
+            <Boton tipo="submit" anchoCompleto cargando={f.guardando}>
+              {f.guardando ? t('comun.guardando') : textoBoton}
+            </Boton>
+          </div>
           {alEliminar && (
             <Boton variante="destructivo" anchoCompleto onClick={() => f.setConfirmandoEliminar(true)}>
-              Eliminar movimiento
+              {t('registrar.eliminar')}
             </Boton>
           )}
         </>

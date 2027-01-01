@@ -1,21 +1,23 @@
+import { usarIdioma } from '../i18n/ContextoIdioma'
 import { IconoAjustes, IconoInicio, IconoLista, IconoMas } from './Iconos'
 
 export const PESTANAS = [
-  { id: 'inicio', etiqueta: 'Inicio', Icono: IconoInicio },
-  { id: 'registrar', etiqueta: 'Registrar', Icono: IconoMas },
-  { id: 'movimientos', etiqueta: 'Movimientos', Icono: IconoLista },
-  { id: 'configuracion', etiqueta: 'Ajustes', Icono: IconoAjustes },
+  { id: 'inicio', clave: 'nav.inicio', Icono: IconoInicio },
+  { id: 'registrar', clave: 'nav.registrar', Icono: IconoMas },
+  { id: 'movimientos', clave: 'nav.movimientos', Icono: IconoLista },
+  { id: 'configuracion', clave: 'nav.configuracion', Icono: IconoAjustes },
 ]
 
 /** Barra de navegación inferior (patrón nativo de iOS y Material): 4 destinos, ícono + texto. */
 export default function NavegacionInferior({ pestanaActiva, alCambiar }) {
+  const { t } = usarIdioma()
   return (
     <nav
-      aria-label="Navegación principal"
+      aria-label={t('nav.aria')}
       className="fixed inset-x-0 bottom-0 z-30 border-t border-borde bg-superficie area-segura-inferior"
     >
       <ul className="mx-auto grid max-w-md grid-cols-4">
-        {PESTANAS.map(({ id, etiqueta, Icono }) => {
+        {PESTANAS.map(({ id, clave, Icono }) => {
           const activa = id === pestanaActiva
           return (
             <li key={id}>
@@ -34,7 +36,7 @@ export default function NavegacionInferior({ pestanaActiva, alCambiar }) {
                 >
                   <Icono width={24} height={24} />
                 </span>
-                {etiqueta}
+                {t(clave)}
               </button>
             </li>
           )

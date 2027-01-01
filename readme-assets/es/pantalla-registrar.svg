@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 200" width="630" height="200" role="img" aria-labelledby="titulo">
-  <title id="titulo">Pantalla Registrar: Un ingreso o egreso en pocos toques, con los conceptos más usados primero.</title>
+  <title id="titulo">Registrar: Un ingreso o egreso en pocos toques, con lo que más usas primero.</title>
   
   
   <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
@@ -10,7 +10,7 @@
     <g transform="translate(45 45) scale(1.58)" fill="#064E3B"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z"/></g>
     <text x="120" y="62" font-size="30" font-weight="800" fill="#ECFDF5">Registrar</text>
     <text x="120" y="94" font-size="19" fill="#A7F3D0">Un ingreso o egreso en pocos toques,</text>
-    <text x="120" y="120" font-size="19" fill="#A7F3D0">con los conceptos más usados primero.</text>
+    <text x="120" y="120" font-size="19" fill="#A7F3D0">con lo que más usas primero.</text>
     <rect x="32" y="148" width="95" height="32" rx="16" fill="#A7F3D0" fill-opacity="0.14" stroke="#A7F3D0" stroke-opacity="0.4"/>
     <text x="79.5" y="169" text-anchor="middle" font-size="15" font-weight="600" fill="#D1FAE5">Ingreso</text>
     <rect x="137" y="148" width="86" height="32" rx="16" fill="#A7F3D0" fill-opacity="0.14" stroke="#A7F3D0" stroke-opacity="0.4"/>

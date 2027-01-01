@@ -3,6 +3,7 @@ import { almacen } from '../services/almacen'
 import { CATEGORIA_FIJOS, TIPO_EGRESO } from '../constantes'
 import { redondear } from '../utils/formato'
 import { ErrorDeUsuario } from '../utils/errores'
+import { traducir } from '../i18n/idioma'
 
 /**
  * Operaciones de Configuración: gastos fijos, conceptos del catálogo, deudas y meta de ahorro.
@@ -24,7 +25,7 @@ export function usarOperacionesAjustes({ refDatos, cambiarDatos }) {
       const existente = refDatos.current.catalogos.some(
         (c) => c.tipo === tipo && c.categoria === categoria && c.concepto === concepto,
       )
-      if (existente) throw new ErrorDeUsuario('Ese concepto ya existe en la categoría.')
+      if (existente) throw new ErrorDeUsuario(traducir('conceptos.existe'))
       const nuevo = await almacen.insertar('catalogos', { tipo, categoria, concepto })
       cambiarDatos((d) => ({ ...d, catalogos: [...d.catalogos, nuevo] }))
       // Un concepto nuevo de "Fijos" también necesita su precio para autocompletar.

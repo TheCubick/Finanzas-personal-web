@@ -1,3 +1,4 @@
+import { usarIdioma } from '../i18n/ContextoIdioma'
 import Boton from './Boton'
 import EstadoVacio from './EstadoVacio'
 import { IconoAlerta, IconoReintentar } from './Iconos'
@@ -8,17 +9,18 @@ import { Esqueleto } from './IndicadorCarga'
  * (sin saltos de layout). Si falla, muestra el error con un botón para reintentar.
  */
 export default function PantallaCarga({ error, alReintentar }) {
+  const { t } = usarIdioma()
   if (error) {
     return (
       <main className="mx-auto flex min-h-dvh max-w-md items-center px-4">
         <EstadoVacio
           icono={IconoAlerta}
           tono="error"
-          titulo="No se pudieron cargar tus datos"
+          titulo={t('carga.error_titulo')}
           texto={error}
         >
           <Boton icono={IconoReintentar} onClick={alReintentar}>
-            Reintentar
+            {t('comun.reintentar')}
           </Boton>
         </EstadoVacio>
       </main>
@@ -31,7 +33,7 @@ export default function PantallaCarga({ error, alReintentar }) {
       aria-busy="true"
       className="mx-auto min-h-dvh max-w-md space-y-4 px-4 area-segura-superior"
     >
-      <span className="sr-only">Cargando tus datos…</span>
+      <span className="sr-only">{t('carga.cargando')}</span>
       <div className="space-y-2">
         <Esqueleto className="h-8 w-32" />
         <Esqueleto className="h-5 w-40" />

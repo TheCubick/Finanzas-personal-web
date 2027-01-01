@@ -1,6 +1,8 @@
 import { datosIniciales } from './datosIniciales'
 
-const LLAVE_ALMACENAMIENTO = 'finanzas-personal-v1'
+const LLAVE_ALMACENAMIENTO = 'ahorrita-v1'
+// Nombre anterior de la llave (la app se llamaba «Finanzas Personal»): se copia una sola vez.
+const LLAVE_ANTERIOR = 'finanzas-personal-v1'
 const TABLAS = ['movimientos', 'gastos_fijos', 'deudas', 'metas_ahorro', 'catalogos']
 
 function crearBaseInicial() {
@@ -19,6 +21,13 @@ function leerBase() {
   try {
     const guardado = localStorage.getItem(LLAVE_ALMACENAMIENTO)
     if (guardado) return JSON.parse(guardado)
+    // Migración: conserva los datos guardados con el nombre anterior (la llave vieja no se borra).
+    const anterior = localStorage.getItem(LLAVE_ANTERIOR)
+    if (anterior) {
+      const base = JSON.parse(anterior)
+      escribirBase(base)
+      return base
+    }
   } catch {
     /* si el contenido está dañado se reinicia con los datos iniciales */
   }

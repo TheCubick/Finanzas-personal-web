@@ -6,17 +6,18 @@ import CampoSeleccion from '../../components/CampoSeleccion'
 import { IconoCerrar, IconoMas } from '../../components/Iconos'
 import SelectorSegmentado from '../../components/SelectorSegmentado'
 import { usarFinanzas } from '../../context/ContextoFinanzas'
+import { usarIdioma } from '../../i18n/ContextoIdioma'
 import { CATEGORIA_FIJOS, ORDEN_CATEGORIAS_EGRESO, TIPO_EGRESO, TIPO_INGRESO } from '../../constantes'
 import { describirError } from '../../utils/errores'
 import { interpretarMonto } from '../../utils/formato'
 
-const OPCIONES_TIPO = [
-  { valor: TIPO_EGRESO, etiqueta: 'Egresos', color: 'peligro' },
-  { valor: TIPO_INGRESO, etiqueta: 'Ingresos' },
-]
-
 export default function SeccionConceptos() {
   const { catalogos, agregarConcepto, quitarConcepto, mostrarAviso } = usarFinanzas()
+  const { t, etiquetaDato } = usarIdioma()
+  const opcionesTipo = [
+    { valor: TIPO_EGRESO, etiqueta: etiquetaDato(TIPO_EGRESO), color: 'peligro' },
+    { valor: TIPO_INGRESO, etiqueta: etiquetaDato(TIPO_INGRESO) },
+  ]
   const [tipo, setTipo] = useState(TIPO_EGRESO)
   const [categoria, setCategoria] = useState('Variables')
   const [concepto, setConcepto] = useState('')
@@ -44,10 +45,10 @@ export default function SeccionConceptos() {
 
   function validar() {
     const nuevos = {}
-    if (concepto.trim() === '') nuevos.concepto = 'Escribe el nombre del concepto.'
+    if (concepto.trim() === '') nuevos.concepto = t('conceptos.error_nombre')
     if (pideMonto && monto.trim() !== '') {
       const numero = interpretarMonto(monto)
-      if (!Number.isFinite(numero) || numero < 0) nuevos.monto = 'Escribe un monto válido, por ejemplo 150.50.'
+      if (!Number.isFinite(numero) || numero < 0) nuevos.monto = t('comun.monto_invalido')
     }
     setErrores(nuevos)
     return Object.keys(nuevos).length === 0
@@ -66,11 +67,11 @@ export default function SeccionConceptos() {
         concepto: nombre,
         monto: pideMonto && Number.isFinite(numero) ? numero : 0,
       })
-      mostrarAviso(`"${nombre}" agregado`)
+      mostrarAviso(t('conceptos.agregado', nombre))
       setConcepto('')
       setMonto('')
     } catch (error) {
-      mostrarAviso(describirError(error, 'No se pudo agregar el concepto.'), 'error')
+      mostrarAviso(describirError(error, t('conceptos.error_agregar')), 'error')
     } finally {
       setGuardando(false)
     }
@@ -79,8 +80,8 @@ export default function SeccionConceptos() {
   async function quitar(elemento) {
     try {
       const { fijo } = await quitarConcepto(elemento.id)
-      mostrarAviso(`"${elemento.concepto}" quitado`, 'exito', {
-        etiqueta: 'Deshacer',
+      mostrarAviso(t('conceptos.quitado', etiquetaDato(elemento.concepto)), 'exito', {
+        etiqueta: t('comun.deshacer'),
         alHacer: () =>
           agregarConcepto({
             tipo: elemento.tipo,
@@ -89,34 +90,35 @@ export default function SeccionConceptos() {
             monto: fijo?.monto,
             activo: fijo?.activo,
           }).catch((error) =>
-            mostrarAviso(describirError(error, 'No se pudo deshacer.'), 'error'),
+            mostrarAviso(describirError(error, t('conceptos.error_deshacer')), 'error'),
           ),
       })
     } catch (error) {
-      mostrarAviso(describirError(error, 'No se pudo quitar el concepto.'), 'error')
+      mostrarAviso(describirError(error, t('conceptos.error_quitar')), 'error')
     }
   }
 
   return (
-    <Acordeon titulo="Conceptos">
+    <Acordeon titulo={t('conceptos.titulo')}>
       <form onSubmit={agregar} noValidate className="space-y-3">
         <SelectorSegmentado
-          opciones={OPCIONES_TIPO}
+          opciones={opcionesTipo}
           valor={tipo}
           alCambiar={setTipo}
-          etiquetaAccesible="Tipo de movimiento"
+          etiquetaAccesible={t('registrar.tipo')}
         />
         <CampoSeleccion
-          etiqueta="Categoría"
+          etiqueta={t('conceptos.categoria')}
           valor={categoriaEfectiva}
           alCambiar={setCategoria}
           opciones={categorias}
+          etiquetar={etiquetaDato}
         />
         <div className="grid grid-cols-3 items-start gap-3">
           <Campo
             className={pideMonto ? 'col-span-2' : 'col-span-3'}
-            etiqueta="Nuevo concepto"
-            placeholder="Ej. Gimnasio"
+            etiqueta={t('conceptos.nuevo')}
+            placeholder={t('conceptos.ejemplo')}
             autoComplete="off"
             valor={concepto}
             alCambiar={setConcepto}
@@ -124,7 +126,7 @@ export default function SeccionConceptos() {
           />
           {pideMonto && (
             <Campo
-              etiqueta="Monto/mes"
+              etiqueta={t('conceptos.monto_mes')}
               prefijo="$"
               inputMode="decimal"
               autoComplete="off"
@@ -135,21 +137,21 @@ export default function SeccionConceptos() {
           )}
         </div>
         <Boton tipo="submit" variante="tonal" icono={IconoMas} anchoCompleto cargando={guardando}>
-          Agregar concepto
+          {t('conceptos.agregar')}
         </Boton>
       </form>
 
       {existentes.length > 0 && (
         <ul
-          aria-label={`Conceptos de ${categoriaEfectiva}`}
+          aria-label={t('conceptos.lista', etiquetaDato(categoriaEfectiva))}
           className="divide-y divide-borde rounded-campo border border-borde"
         >
           {existentes.map((c) => (
             <li key={c.id} className="flex min-h-12 items-center justify-between gap-2 pl-3 text-sm">
-              <span className="min-w-0 truncate">{c.concepto}</span>
+              <span className="min-w-0 truncate">{etiquetaDato(c.concepto)}</span>
               <button
                 type="button"
-                aria-label={`Quitar ${c.concepto}`}
+                aria-label={t('conceptos.quitar', etiquetaDato(c.concepto))}
                 onClick={() => quitar(c)}
                 className="flex size-12 shrink-0 items-center justify-center rounded-full text-tinta-suave hover:bg-peligro-suave hover:text-peligro-texto active:bg-peligro-suave"
               >

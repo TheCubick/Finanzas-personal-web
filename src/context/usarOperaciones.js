@@ -3,6 +3,7 @@ import { almacen } from '../services/almacen'
 import { CLAVE_SALDO_CUENTA, TIPO_INGRESO } from '../constantes'
 import { calcularEfecto, EFECTO_NULO, restarEfectos } from '../utils/calculos'
 import { desglosarFecha, redondear } from '../utils/formato'
+import { traducir } from '../i18n/idioma'
 
 const ordenarMovimientos = (lista) =>
   [...lista].sort((a, b) => b.fecha.localeCompare(a.fecha) || b.id - a.id)
@@ -83,7 +84,7 @@ export function usarOperaciones({ refDatos, cambiarDatos, recargarSilenciosament
       } catch {
         await recargarSilenciosamente()
         mostrarAviso(
-          'El movimiento se guardó, pero no se pudo actualizar saldo, ahorro o deudas. Revisa tu conexión y corrígelo en Configuración.',
+          traducir('registrar.efecto_fallido'),
           'error',
         )
       }
@@ -100,7 +101,7 @@ export function usarOperaciones({ refDatos, cambiarDatos, recargarSilenciosament
       }))
       await terminarConEfecto(
         calcularEfecto(guardado),
-        guardado.tipo === TIPO_INGRESO ? 'Ingreso guardado' : 'Egreso guardado',
+        traducir(guardado.tipo === TIPO_INGRESO ? 'registrar.ingreso_guardado' : 'registrar.egreso_guardado'),
       )
       return guardado
     },
@@ -116,7 +117,7 @@ export function usarOperaciones({ refDatos, cambiarDatos, recargarSilenciosament
       }))
       await terminarConEfecto(
         restarEfectos(calcularEfecto(actualizado), calcularEfecto(anterior)),
-        'Cambios guardados',
+        traducir('registrar.cambios_guardados'),
       )
       return actualizado
     },
@@ -129,7 +130,7 @@ export function usarOperaciones({ refDatos, cambiarDatos, recargarSilenciosament
       cambiarDatos((d) => ({ ...d, movimientos: d.movimientos.filter((m) => m.id !== movimiento.id) }))
       await terminarConEfecto(
         restarEfectos(EFECTO_NULO, calcularEfecto(movimiento)),
-        'Movimiento eliminado',
+        traducir('registrar.eliminado'),
       )
     },
     [cambiarDatos, terminarConEfecto],

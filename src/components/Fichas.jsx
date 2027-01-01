@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { usarIdioma } from '../i18n/ContextoIdioma'
 import { IconoPalomita } from './Iconos'
 
 /**
@@ -13,7 +14,9 @@ export default function Fichas({
   etiquetaAccesible,
   tono = 'primario',
   limite = Infinity,
+  etiquetar = (opcion) => opcion,
 }) {
+  const { t } = usarIdioma()
   const [expandido, setExpandido] = useState(false)
   const hayOcultas = opciones.length > limite
   const visibles =
@@ -45,7 +48,7 @@ export default function Fichas({
             }`}
           >
             {elegida && <IconoPalomita width={18} height={18} className="shrink-0" />}
-            <span className="truncate">{opcion}</span>
+            <span className="truncate">{etiquetar(opcion)}</span>
           </button>
         )
       })}
@@ -56,7 +59,7 @@ export default function Fichas({
           onClick={() => setExpandido(!expandido)}
           className="min-h-12 rounded-chip px-4 text-sm font-medium text-primario transition-colors hover:bg-menta-suave active:bg-menta-suave"
         >
-          {expandido ? 'Ver menos' : `Ver más (${cantidadOcultas})`}
+          {expandido ? t('comun.ver_menos') : t('comun.ver_mas_n', cantidadOcultas)}
         </button>
       )}
     </div>

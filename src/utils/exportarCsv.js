@@ -1,24 +1,23 @@
-import { formatearFechaExcel } from './formato'
-
-const ENCABEZADOS = ['Fecha', 'Mes', 'Tipo', 'Categoria', 'Conceptos', 'Monto', 'Año']
+import { etiquetaDato, traducir } from '../i18n/idioma'
+import { formatearFechaCsv } from './formato'
 
 const escaparCelda = (valor) => {
   const texto = String(valor ?? '')
   return /[",\r\n]/.test(texto) ? `"${texto.replace(/"/g, '""')}"` : texto
 }
 
-/** CSV con las mismas columnas que el Excel: Fecha, Mes, Tipo, Categoria, Conceptos, Monto, Año. */
+/** CSV con las columnas Fecha, Mes, Tipo, Categoría, Concepto, Monto y Año, en el idioma activo. */
 export function crearContenidoCsv(movimientos) {
   const filas = movimientos.map((m) => [
-    formatearFechaExcel(m.fecha),
-    m.mes,
-    m.tipo,
-    m.categoria,
-    m.concepto,
+    formatearFechaCsv(m.fecha),
+    etiquetaDato(m.mes),
+    etiquetaDato(m.tipo),
+    etiquetaDato(m.categoria),
+    etiquetaDato(m.concepto),
     Number(m.monto),
     m.anio,
   ])
-  return [ENCABEZADOS, ...filas].map((fila) => fila.map(escaparCelda).join(',')).join('\r\n') + '\r\n'
+  return [traducir('csv.encabezados'), ...filas].map((fila) => fila.map(escaparCelda).join(',')).join('\r\n') + '\r\n'
 }
 
 /** Descarga (o comparte, en iPhone) un CSV UTF-8 con BOM para que Excel respete los acentos. */

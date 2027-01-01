@@ -1,135 +1,146 @@
-<!-- Documento de presentación: describe lo que la aplicación está pensada para ser y se actualiza conforme avanza el proyecto. -->
+<!-- Presentation document: describes what the app is meant to become and is updated as the project advances. -->
 
 <p align="center">
-  <img src="readme-assets/banner.svg" width="100%" alt="Finanzas Personal, PWA para iPhone" />
+  <img src="readme-assets/en/banner.svg" width="100%" alt="Ahorrita, a personal finance app: save a little, grow a lot" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/ESTADO-EN_DESARROLLO-f59e42?style=for-the-badge&labelColor=064E3B" alt="Estado: en desarrollo" />
-  <img src="https://img.shields.io/badge/iPHONE-PWA_INSTALABLE-A7F3D0?style=for-the-badge&labelColor=064E3B&logo=apple&logoColor=A7F3D0" alt="Instalable en iPhone como PWA" />
-  <img src="https://img.shields.io/badge/MODO-OFFLINE-A7F3D0?style=for-the-badge&labelColor=064E3B" alt="Funciona sin conexión" />
-  <img src="https://img.shields.io/badge/WCAG-2.2_AA-A7F3D0?style=for-the-badge&labelColor=064E3B" alt="Accesibilidad WCAG 2.2 AA" />
+  <img src="https://img.shields.io/badge/EN-ENGLISH-A7F3D0?style=for-the-badge&labelColor=064E3B" alt="English (you are here)" />
+  <a href="README.es.md"><img src="https://img.shields.io/badge/ES-ESPA%C3%91OL-064E3B?style=for-the-badge&labelColor=064E3B" alt="Leer en español" /></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-f59e42?style=for-the-badge&labelColor=064E3B" alt="Status: in development" />
+  <img src="https://img.shields.io/badge/PWA-INSTALLABLE-A7F3D0?style=for-the-badge&labelColor=064E3B&logo=pwa&logoColor=A7F3D0" alt="Installable progressive web app" />
+  <img src="https://img.shields.io/badge/MODE-OFFLINE-A7F3D0?style=for-the-badge&labelColor=064E3B" alt="Works offline" />
+  <img src="https://img.shields.io/badge/WCAG-2.2_AA-A7F3D0?style=for-the-badge&labelColor=064E3B" alt="WCAG 2.2 AA accessibility" />
 </p>
 
 <br/>
 
-<!-- ─────────────────────────── QUÉ ES ─────────────────────────── -->
-<img src="readme-assets/titulo-que-es.svg" width="100%" alt="Qué es" />
+<!-- ─────────────────────────── WHAT IT IS ─────────────────────────── -->
+<img src="readme-assets/en/titulo-que-es.svg" width="100%" alt="What it is" />
 
-<img src="readme-assets/vista-previa.svg" align="left" width="230" alt="Ilustración de la pantalla de inicio de la aplicación" />
+<img src="readme-assets/en/vista-previa.svg" align="left" width="230" alt="Illustration of the app's home screen" />
 
-**Finanzas Personal** es una aplicación web progresiva (PWA) pensada para llevar el control del dinero desde el celular. Se instala en la pantalla de inicio del iPhone directamente desde Safari, sin App Store, sin Mac y sin cuenta de desarrollador, y está diseñada para usarse con una sola mano.
+**Ahorrita** (Spanish for "a little saving, right now") is a personal finance app that makes tracking money feel light. You log what you earn and what you spend, and it keeps your balance, savings goals and debts up to date, with no math by hand.
 
-Nace para **reemplazar una hoja de Excel personal**: ingresos, egresos, gastos fijos, deudas y una meta de ahorro en un solo lugar, con la información siempre a la mano, incluso sin conexión.
+It is a progressive web app (PWA): it installs from the browser to the phone's home screen, is designed to be used with one hand, and keeps working without a connection.
 
-Cada movimiento que se registra actualiza solo el saldo, el ahorro y las deudas, para que las cuentas cuadren sin hacer cálculos a mano.
+It is built for anyone who wants to know where their money goes: what they spend, when they spend it, the small daily purchases that quietly add up, and how close they are to their goals. Each person will have a private account of their own and will shape their income and expense sections to match how they actually live.
 
 <br clear="left"/>
 
 <p align="center">
-  <img src="readme-assets/panorama.svg" width="100%" alt="Estado: en desarrollo. Pensada para usarse con una sola mano. Misión: reemplazar el Excel personal." />
+  <img src="readme-assets/en/panorama.svg" width="100%" alt="Status: in development. Built for one-handed use. Mission: know your money." />
 </p>
 
 <br/>
 
-<!-- ─────────────────────────── QUÉ HACE ─────────────────────────── -->
-<img src="readme-assets/titulo-que-hace.svg" width="100%" alt="Qué hace" />
+<!-- ─────────────────────────── WHAT IT DOES ─────────────────────────── -->
+<img src="readme-assets/en/titulo-que-hace.svg" width="100%" alt="What it does" />
 
 <p align="center">
-  <img src="readme-assets/pantalla-inicio.svg" width="49%" alt="Inicio: saldo, ingresos y egresos del mes, metas de ahorro y plan quincenal" />
-  <img src="readme-assets/pantalla-registrar.svg" width="49%" alt="Registrar: un ingreso o egreso en pocos toques" />
+  <img src="readme-assets/en/pantalla-inicio.svg" width="49%" alt="Home: balance, monthly income and expenses, savings goals and biweekly plan" />
+  <img src="readme-assets/en/pantalla-registrar.svg" width="49%" alt="Log: an income or expense in a few taps" />
 </p>
 <p align="center">
-  <img src="readme-assets/pantalla-movimientos.svg" width="49%" alt="Movimientos: historial filtrado por mes y año, con edición y exportación" />
-  <img src="readme-assets/pantalla-ajustes.svg" width="49%" alt="Ajustes: gastos fijos, conceptos, saldo, meta de ahorro y deudas" />
+  <img src="readme-assets/en/pantalla-movimientos.svg" width="49%" alt="Movements: history filtered by month and year, with editing and export" />
+  <img src="readme-assets/en/pantalla-ajustes.svg" width="49%" alt="Settings: fixed costs, categories, balance, savings goal and debts" />
 </p>
 
 <details>
-<summary><b>Qué hay dentro de cada pantalla</b></summary>
+<summary><b>What is inside each screen</b></summary>
 
 <br/>
 
-**Inicio** · `Saldo` · `Meta de ahorro` · `Plan quincenal` · `Gráfica`
-- Cuatro tarjetas con el saldo en cuenta, los ingresos del mes, los egresos del mes y las deudas pendientes.
-- Avance de la meta de ahorro con barra de progreso y porcentaje.
-- Plan quincenal que compara ahorrar el 50 % contra el 60 % y estima en cuántas quincenas se alcanza la meta.
-- Gráfica de ingresos contra egresos de los últimos meses; si todavía no hay datos, invita a registrar el primero.
+**Home** · `Balance` · `Savings goal` · `Biweekly plan` · `Chart`
+- Four cards with the account balance, this month's income, this month's expenses and pending debts.
+- Savings goal progress with a progress bar and percentage.
+- A biweekly plan that compares saving 50 % against 60 % and estimates how many pay periods it takes to reach the goal.
+- An income versus expenses chart for the latest months; with no data yet, it invites you to log the first movement.
 
-**Registrar** · `Ingreso / Egreso` · `Categorías` · `Validación`
-- Flujo corto: tipo de movimiento, categoría, concepto, fecha y monto. El botón de guardar queda justo debajo del campo que abre el teclado.
-- Los conceptos más usados aparecen primero y los gastos fijos completan su precio solos.
-- Los egresos de ahorro suman a la meta, y los pagos de deudas se descuentan de la deuda elegida.
-- Los errores se muestran al salir del campo o al guardar, nunca mientras se escribe.
+**Log** · `Income / Expense` · `Categories` · `Validation`
+- A short flow: movement type, category, item, date and amount. The save button stays in view above the bottom bar while you fill the form.
+- The items you use most appear first, and fixed costs fill in their own price.
+- Savings expenses add to the goal, and debt payments are subtracted from the chosen debt.
+- Errors appear when you leave a field or save, never while you are typing.
 
-**Movimientos** · `Filtros` · `Edición` · `CSV`
-- Historial filtrable por mes y año; los filtros se conservan al recargar la página.
-- Editar o eliminar un movimiento revierte sus efectos anteriores y recalcula saldo, ahorro y deudas. Eliminar pide confirmación.
-- Exportación a CSV compatible con el Excel de origen.
+**Movements** · `Filters` · `Editing` · `CSV`
+- History filtered by month and year; the filters survive a page reload.
+- Editing or deleting a movement reverts its earlier effects and recalculates balance, savings and debts. Deleting asks for confirmation.
+- Export to CSV.
 
-**Ajustes** · `Gastos fijos` · `Conceptos` · `Deudas`
-- Precios de los gastos fijos, que se pueden activar o pausar.
-- Catálogo de conceptos editable, con opción de deshacer al quitar uno.
-- Saldo, ingreso quincenal, meta de ahorro y deudas.
-- Aviso visible cuando la aplicación trabaja en modo local.
+**Settings** · `Fixed costs` · `Categories` · `Debts`
+- Prices of fixed costs, which can be switched on or paused.
+- An editable catalog of items, with an undo option when one is removed.
+- Balance, biweekly income, savings goal and debts.
+- A visible notice whenever the app is working in local mode.
 
 </details>
 
 <br/>
 
-<!-- ─────────────────────────── HERRAMIENTAS ─────────────────────────── -->
-<img src="readme-assets/titulo-herramientas.svg" width="100%" alt="Herramientas" />
+<!-- ─────────────────────────── TOOLS ─────────────────────────── -->
+<img src="readme-assets/en/titulo-herramientas.svg" width="100%" alt="Tools" />
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=react,vite,tailwind,html,css,js,nodejs,supabase,postgres,vercel,git,vscode&perline=6&theme=dark" alt="React, Vite, Tailwind CSS, HTML, CSS, JavaScript, Node.js, Supabase, PostgreSQL, Vercel, Git y VS Code" />
+  <img src="https://skillicons.dev/icons?i=react,vite,tailwind,html,css,js,nodejs,supabase,postgres,vercel,git,vscode&perline=6&theme=dark" alt="React, Vite, Tailwind CSS, HTML, CSS, JavaScript, Node.js, Supabase, PostgreSQL, Vercel, Git and VS Code" />
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Material_Design_3-064E3B?style=for-the-badge&logo=materialdesign&logoColor=A7F3D0" alt="Material Design 3" />
   <img src="https://img.shields.io/badge/PWA-064E3B?style=for-the-badge&logo=pwa&logoColor=A7F3D0" alt="PWA" />
-  <img src="https://img.shields.io/badge/WCAG_2.2_AA-064E3B?style=for-the-badge&logoColor=A7F3D0" alt="Accesibilidad WCAG 2.2 AA" />
+  <img src="https://img.shields.io/badge/WCAG_2.2_AA-064E3B?style=for-the-badge&logoColor=A7F3D0" alt="WCAG 2.2 AA accessibility" />
   <img src="https://img.shields.io/badge/Lighthouse-064E3B?style=for-the-badge&logo=lighthouse&logoColor=A7F3D0" alt="Lighthouse" />
   <img src="https://img.shields.io/badge/Chrome_DevTools-064E3B?style=for-the-badge&logo=googlechrome&logoColor=A7F3D0" alt="Chrome DevTools" />
   <img src="https://img.shields.io/badge/Claude_Code-064E3B?style=for-the-badge&logo=claude&logoColor=A7F3D0" alt="Claude Code" />
 </p>
 
 <details>
-<summary><b>Para qué se usa cada herramienta</b></summary>
+<summary><b>What each tool is used for</b></summary>
 
 <br/>
 
-- **React 19** · interfaz por componentes y estado de la aplicación.
-- **Vite 8** · servidor de desarrollo y compilación.
-- **Tailwind CSS 4** · estilos con tokens de diseño propios: colores, radios, sombras y animaciones.
-- **JavaScript, HTML y CSS** · base de la aplicación.
-- **Node.js** · entorno sobre el que corren las herramientas de desarrollo.
-- **Supabase (PostgreSQL)** · base de datos y sincronización entre dispositivos. Preparada en el código, pendiente de conectar.
-- **Vercel** · publicación de la aplicación. Pendiente de configurar.
-- **PWA (manifiesto y service worker)** · instalación en la pantalla de inicio y funcionamiento sin conexión.
-- **Material Design 3** · guía de diseño: componentes, estados y objetivos táctiles de 48 px.
-- **WCAG 2.2 AA** · criterio de accesibilidad: contraste, foco visible, etiquetas y lectores de pantalla.
-- **Lighthouse, Playwright y Chrome DevTools** · auditoría de accesibilidad y rendimiento, y pruebas del flujo en el navegador.
-- **Git y VS Code** · control de versiones y editor.
-- **Claude Code** · asistente de desarrollo.
+- **React 19** · component-based interface and application state.
+- **Vite 8** · development server and build.
+- **Tailwind CSS 4** · styling with the project's own design tokens: colors, radii, shadows and animations.
+- **JavaScript, HTML and CSS** · the foundation of the app.
+- **Node.js** · runtime for the development tools.
+- **Supabase (PostgreSQL)** · database, sign-in and sync between devices. Prepared in the code, not connected yet.
+- **Vercel** · hosting for the web app. Not set up yet.
+- **PWA (manifest and service worker)** · home-screen install and offline use.
+- **Material Design 3** · design guide: components, states and 48 px touch targets.
+- **WCAG 2.2 AA** · accessibility criteria: contrast, visible focus, labels and screen readers.
+- **Lighthouse, Playwright and Chrome DevTools** · accessibility and performance audits, and browser tests of the main flows.
+- **Git and VS Code** · version control and editor.
+- **Claude Code** · development assistant.
 
 </details>
 
 <br/>
 
-<!-- ─────────────────────────── HOJA DE RUTA ─────────────────────────── -->
-<img src="readme-assets/titulo-hoja-de-ruta.svg" width="100%" alt="Hoja de ruta" />
+<!-- ─────────────────────────── ROADMAP ─────────────────────────── -->
+<img src="readme-assets/en/titulo-hoja-de-ruta.svg" width="100%" alt="Roadmap" />
 
-- [x] Las cuatro pantallas funcionando con datos de ejemplo, guardados en el dispositivo (modo local)
-- [x] Instalable en el iPhone y con soporte sin conexión
-- [x] Interfaz revisada con Lighthouse: accesibilidad 100 en las cuatro pantallas
-- [ ] Conectar la base de datos en Supabase para sincronizar entre dispositivos
-- [ ] Publicar la aplicación en Vercel
-- [ ] Inicio de sesión para proteger los datos
-- [ ] Probarla en un iPhone real
+- [x] The four core screens working with sample data stored on the device (local mode)
+- [x] Installable as a PWA, with offline support
+- [x] Accessibility audited with Lighthouse: score 100 on the four screens
+- [x] Available in English and Spanish, switchable from Settings
+- [ ] Individual accounts with sign-in
+- [ ] Cloud database with per-user privacy rules (Supabase)
+- [ ] Categories each person can set up for their own income and expenses
+- [ ] Small-spend insights: the little daily purchases that add up
+- [ ] More charts: by category and by period
+- [ ] Currency chosen by each user
+- [ ] Public web release
+- [ ] Tested on real phones
+- [ ] App Store and Google Play, later on
 
-> Este documento presenta la idea general del proyecto y se actualizará conforme avance el desarrollo.
+> This document presents the general idea of the project and will be updated as development moves forward.
 
 <br/>
 
 <p align="center">
-  <img src="readme-assets/pie.svg" width="100%" alt="Proyecto en construcción" />
+  <img src="readme-assets/en/pie.svg" width="100%" alt="Work in progress" />
 </p>

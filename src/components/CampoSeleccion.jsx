@@ -1,7 +1,14 @@
 import { useId } from 'react'
 
 /** Menú desplegable nativo (mejor experiencia en iOS) con etiqueta visible. */
-export default function CampoSeleccion({ etiqueta, valor, alCambiar, opciones, className = '' }) {
+export default function CampoSeleccion({
+  etiqueta,
+  valor,
+  alCambiar,
+  opciones,
+  className = '',
+  etiquetar = (opcion) => opcion,
+}) {
   const id = useId()
   return (
     <div className={className}>
@@ -16,7 +23,7 @@ export default function CampoSeleccion({ etiqueta, valor, alCambiar, opciones, c
       >
         {opciones.map((opcion) => (
           <option key={opcion} value={opcion}>
-            {opcion}
+            {etiquetar(opcion)}
           </option>
         ))}
       </select>

@@ -121,6 +121,11 @@
   padding-bottom: calc(env(safe-area-inset-bottom) + var(--spacing) * 24);
 }
 
+/* Acción fija justo encima de la barra de navegación inferior (alto de la barra: min-h-16) */
+@utility sobre-navegacion {
+  bottom: calc(env(safe-area-inset-bottom) + var(--spacing) * 16);
+}
+
 html,
 body,
 #raiz {

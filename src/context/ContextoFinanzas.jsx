@@ -3,6 +3,7 @@ import { almacen } from '../services/almacen'
 import { CLAVE_INGRESO_QUINCENAL, CLAVE_SALDO_CUENTA } from '../constantes'
 import { redondear } from '../utils/formato'
 import { describirError } from '../utils/errores'
+import { traducir } from '../i18n/idioma'
 import Aviso from '../components/Aviso'
 import PantallaCarga from '../components/PantallaCarga'
 import { usarOperaciones } from './usarOperaciones'
@@ -36,7 +37,7 @@ export function ProveedorFinanzas({ children }) {
       refDatos.current = cargados
       setDatos(cargados)
     } catch (error) {
-      setErrorCarga(describirError(error, 'No se pudieron cargar los datos.'))
+      setErrorCarga(describirError(error, traducir('carga.error_generico')))
     }
   }, [])
 

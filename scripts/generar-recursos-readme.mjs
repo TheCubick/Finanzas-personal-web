@@ -1,9 +1,10 @@
 /**
- * Genera las ilustraciones SVG que usa el README (banner, títulos, tarjetas, etc.).
+ * Genera las ilustraciones SVG que usan los README (banner, títulos, tarjetas, etc.),
+ * una carpeta por idioma: readme-assets/en/ y readme-assets/es/.
  * Se ejecuta con: node scripts/generar-recursos-readme.mjs
- * Los archivos quedan en la carpeta `readme-assets/` de la raíz del proyecto.
  *
  * Usa la paleta del proyecto: verde primario, menta para lo positivo y rojo suave para egresos.
+ * Para cambiar un texto, edita `textos`; para agregar un idioma, agrega otra entrada.
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -29,6 +30,121 @@ const colores = {
 
 const tipografia = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
+/* ─────────────────────────── Textos por idioma ─────────────────────────── */
+
+const textos = {
+  en: {
+    nombre: 'Ahorrita',
+    etiquetaBanner: '// PERSONAL FINANCE APP',
+    frase: 'Save a little, grow a lot.',
+    tituloBanner: 'Ahorrita, a personal finance app: save a little, grow a lot',
+    ingresos: 'Income',
+    egresos: 'Expenses',
+    secciones: ['What it is', 'What it does', 'Tools', 'Roadmap'],
+    tituloPanorama: 'Status: in development. Built for one-handed use. Mission: know your money.',
+    tarjetasPanorama: [
+      { etiqueta: 'STATUS', grande: 'In development', lineas: ['Updated with every', 'version of the project.'] },
+      {
+        etiqueta: 'BUILT FOR',
+        grande: 'One-handed use',
+        lineas: ['Phone first, installable and', 'usable with or without internet.'],
+      },
+      {
+        etiqueta: 'MISSION',
+        grande: 'Know your money',
+        lineas: ['Log a spend in seconds and', 'see the whole picture.'],
+      },
+    ],
+    pantallas: {
+      inicio: {
+        nombre: 'Home',
+        lineas: ['Balance, monthly income and expenses,', 'savings goals and biweekly plan.'],
+        etiquetas: ['Balance', 'Chart', 'Goals', 'Debts'],
+      },
+      registrar: {
+        nombre: 'Log',
+        lineas: ['An income or expense in a few taps,', 'with your most used items first.'],
+        etiquetas: ['Income', 'Expense', 'Payments'],
+      },
+      movimientos: {
+        nombre: 'Movements',
+        lineas: ['Your history filtered by month and year,', 'to edit, delete or export.'],
+        etiquetas: ['Filters', 'Edit', 'CSV'],
+      },
+      ajustes: {
+        nombre: 'Settings',
+        lineas: ['Fixed costs, categories, balance,', 'savings goal and debts, your way.'],
+        etiquetas: ['Fixed costs', 'Categories', 'Debts'],
+      },
+    },
+    vistaPrevia: {
+      pantalla: 'Home',
+      saldo: 'BALANCE',
+      titulo: 'Home screen illustration: balance, income and expenses chart, savings goal and bottom navigation',
+    },
+    pie: {
+      grande: 'Work in progress',
+      linea: 'This document is updated together with the app.',
+      titulo: 'Work in progress. This document is updated together with the app.',
+    },
+  },
+  es: {
+    nombre: 'Ahorrita',
+    etiquetaBanner: '// APP DE FINANZAS PERSONALES',
+    frase: 'Ahorra poquito, crece mucho.',
+    tituloBanner: 'Ahorrita, una app de finanzas personales: ahorra poquito, crece mucho',
+    ingresos: 'Ingresos',
+    egresos: 'Egresos',
+    secciones: ['Qué es', 'Qué hace', 'Herramientas', 'Hoja de ruta'],
+    tituloPanorama: 'Estado: en desarrollo. Pensada para usarse con una sola mano. Misión: conocer tu dinero.',
+    tarjetasPanorama: [
+      { etiqueta: 'ESTADO', grande: 'En desarrollo', lineas: ['Se actualiza con cada', 'versión del proyecto.'] },
+      {
+        etiqueta: 'PENSADA PARA',
+        grande: 'Una sola mano',
+        lineas: ['Primero el celular, instalable y', 'con o sin conexión a internet.'],
+      },
+      {
+        etiqueta: 'MISIÓN',
+        grande: 'Conocer tu dinero',
+        lineas: ['Registrar un gasto en segundos', 'y ver el panorama completo.'],
+      },
+    ],
+    pantallas: {
+      inicio: {
+        nombre: 'Inicio',
+        lineas: ['Saldo, ingresos y egresos del mes,', 'metas de ahorro y plan quincenal.'],
+        etiquetas: ['Saldo', 'Gráfica', 'Metas', 'Deudas'],
+      },
+      registrar: {
+        nombre: 'Registrar',
+        lineas: ['Un ingreso o egreso en pocos toques,', 'con lo que más usas primero.'],
+        etiquetas: ['Ingreso', 'Egreso', 'Abonos'],
+      },
+      movimientos: {
+        nombre: 'Movimientos',
+        lineas: ['El historial filtrado por mes y año,', 'para editar, eliminar o exportar.'],
+        etiquetas: ['Filtros', 'Editar', 'CSV'],
+      },
+      ajustes: {
+        nombre: 'Ajustes',
+        lineas: ['Gastos fijos, categorías, saldo, meta', 'de ahorro y deudas a tu medida.'],
+        etiquetas: ['Gastos fijos', 'Categorías', 'Deudas'],
+      },
+    },
+    vistaPrevia: {
+      pantalla: 'Inicio',
+      saldo: 'SALDO',
+      titulo: 'Ilustración de la pantalla de inicio: saldo, gráfica de ingresos y egresos, meta de ahorro y navegación inferior',
+    },
+    pie: {
+      grande: 'Proyecto en construcción',
+      linea: 'Este documento se actualiza junto con la aplicación.',
+      titulo: 'Proyecto en construcción. Este documento se actualiza junto con la aplicación.',
+    },
+  },
+}
+
 const escapar = (texto) =>
   texto.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
@@ -44,7 +160,7 @@ function envolver({ ancho, alto, titulo, defs = '', cuerpo }) {
 
 /* ─────────────────────────── Banner ─────────────────────────── */
 
-function crearBanner() {
+function crearBanner(t) {
   const ancho = 1280
   const alto = 340
   const ingresos = [70, 100, 85, 125, 105, 140, 118]
@@ -84,31 +200,25 @@ function crearBanner() {
   <rect x="2" y="2" width="${ancho - 4}" height="${alto - 4}" rx="26" fill="none" stroke="${colores.verdeBorde}" stroke-width="2"/>
 
   <g font-family="${tipografia}">
-    <text x="72" y="104" font-size="18" font-weight="700" letter-spacing="5" fill="${colores.menta}">// PWA PARA iPHONE</text>
+    <text x="72" y="104" font-size="18" font-weight="700" letter-spacing="5" fill="${colores.menta}">${escapar(t.etiquetaBanner)}</text>
     <rect x="72" y="124" width="56" height="5" rx="2.5" fill="${colores.menta}"/>
-    <text x="72" y="204" font-size="68" font-weight="800" fill="${colores.textoClaro}">Finanzas Personal</text>
-    <text x="72" y="252" font-size="24" fill="${colores.menta}">Ingresos, egresos, deudas y ahorro en un solo lugar.</text>
+    <text x="72" y="204" font-size="84" font-weight="800" fill="${colores.textoClaro}">${escapar(t.nombre)}</text>
+    <text x="72" y="252" font-size="26" fill="${colores.menta}">${escapar(t.frase)}</text>
   </g>
 
   <rect x="800" y="48" width="400" height="244" rx="24" fill="${colores.menta}" fill-opacity="0.08" stroke="${colores.menta}" stroke-opacity="0.25" stroke-width="1.5"/>
   <g font-family="${tipografia}" font-size="15" fill="${colores.mentaClaro}">
     <circle cx="832" cy="84" r="6" fill="${colores.menta}"/>
-    <text x="846" y="89">Ingresos</text>
+    <text x="846" y="89">${escapar(t.ingresos)}</text>
     <circle cx="936" cy="84" r="6" fill="${colores.rojoGrafica}"/>
-    <text x="950" y="89">Egresos</text>
+    <text x="950" y="89">${escapar(t.egresos)}</text>
   </g>
   <line x1="824" y1="${base + 5}" x2="1176" y2="${base + 5}" stroke="${colores.menta}" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
   <g>
     ${barras}
   </g>`
 
-  return envolver({
-    ancho,
-    alto,
-    titulo: 'Finanzas Personal, PWA para iPhone: ingresos, egresos, deudas y ahorro en un solo lugar',
-    defs,
-    cuerpo,
-  })
+  return envolver({ ancho, alto, titulo: t.tituloBanner, defs, cuerpo })
 }
 
 /* ─────────────────────────── Títulos de sección ─────────────────────────── */
@@ -131,60 +241,35 @@ function crearTitulo(texto, numero) {
 
 /* ─────────────────────────── Panorama (estado, uso y misión) ─────────────────────────── */
 
-function crearPanorama() {
+function crearPanorama(t) {
   const ancho = 1280
   const alto = 250
 
-  const tarjetas = [
-    {
-      x: 0,
-      ancho: 380,
-      colorPunto: colores.ambar,
-      etiqueta: 'ESTADO',
-      grande: 'En desarrollo',
-      lineas: ['Se actualiza con cada', 'versión del proyecto.'],
-    },
-    {
-      x: 400,
-      ancho: 430,
-      colorPunto: colores.menta,
-      etiqueta: 'PENSADA PARA',
-      grande: 'Una sola mano',
-      lineas: ['iPhone, Safari y sin App Store,', 'con o sin conexión a internet.'],
-    },
-    {
-      x: 850,
-      ancho: 430,
-      colorPunto: colores.menta,
-      etiqueta: 'MISIÓN',
-      grande: 'Reemplazar el Excel',
-      lineas: ['Registrar un gasto en segundos', 'y ver el panorama completo.'],
-    },
+  const geometria = [
+    { x: 0, ancho: 380, colorPunto: colores.ambar },
+    { x: 400, ancho: 430, colorPunto: colores.menta },
+    { x: 850, ancho: 430, colorPunto: colores.menta },
   ]
 
-  const cuerpo = tarjetas
-    .map((t) => {
-      const izquierda = t.x + 30
+  const cuerpo = t.tarjetasPanorama
+    .map((tarjeta, i) => {
+      const g = geometria[i]
+      const izquierda = g.x + 30
       return `
   <g font-family="${tipografia}">
-    <rect x="${t.x + 1}" y="1" width="${t.ancho - 2}" height="${alto - 2}" rx="24" fill="${colores.verdeProfundo}" stroke="${colores.verdeBorde}" stroke-width="2"/>
-    <circle cx="${t.x + t.ancho - 50}" cy="60" r="70" fill="${colores.menta}" fill-opacity="0.05"/>
-    <circle cx="${izquierda + 6}" cy="56" r="13" fill="${t.colorPunto}" fill-opacity="0.25"/>
-    <circle cx="${izquierda + 6}" cy="56" r="6" fill="${t.colorPunto}"/>
-    <text x="${izquierda + 28}" y="61" font-size="14" font-weight="700" letter-spacing="3.5" fill="${colores.menta}" fill-opacity="0.85">${escapar(t.etiqueta)}</text>
-    <text x="${izquierda}" y="128" font-size="32" font-weight="800" fill="${colores.textoClaro}">${escapar(t.grande)}</text>
-    <text x="${izquierda}" y="170" font-size="19" fill="${colores.menta}">${escapar(t.lineas[0])}</text>
-    <text x="${izquierda}" y="198" font-size="19" fill="${colores.menta}">${escapar(t.lineas[1])}</text>
+    <rect x="${g.x + 1}" y="1" width="${g.ancho - 2}" height="${alto - 2}" rx="24" fill="${colores.verdeProfundo}" stroke="${colores.verdeBorde}" stroke-width="2"/>
+    <circle cx="${g.x + g.ancho - 50}" cy="60" r="70" fill="${colores.menta}" fill-opacity="0.05"/>
+    <circle cx="${izquierda + 6}" cy="56" r="13" fill="${g.colorPunto}" fill-opacity="0.25"/>
+    <circle cx="${izquierda + 6}" cy="56" r="6" fill="${g.colorPunto}"/>
+    <text x="${izquierda + 28}" y="61" font-size="14" font-weight="700" letter-spacing="3.5" fill="${colores.menta}" fill-opacity="0.85">${escapar(tarjeta.etiqueta)}</text>
+    <text x="${izquierda}" y="128" font-size="32" font-weight="800" fill="${colores.textoClaro}">${escapar(tarjeta.grande)}</text>
+    <text x="${izquierda}" y="170" font-size="19" fill="${colores.menta}">${escapar(tarjeta.lineas[0])}</text>
+    <text x="${izquierda}" y="198" font-size="19" fill="${colores.menta}">${escapar(tarjeta.lineas[1])}</text>
   </g>`
     })
     .join('')
 
-  return envolver({
-    ancho,
-    alto,
-    titulo: 'Estado: en desarrollo. Pensada para usarse con una sola mano. Misión: reemplazar el Excel personal.',
-    cuerpo,
-  })
+  return envolver({ ancho, alto, titulo: t.tituloPanorama, cuerpo })
 }
 
 /* ─────────────────────────── Tarjetas de pantallas ─────────────────────────── */
@@ -227,17 +312,12 @@ function crearTarjetaPantalla({ nombre, lineas, etiquetas, glifo }) {
     ${pastillas}
   </g>`
 
-  return envolver({
-    ancho,
-    alto,
-    titulo: `Pantalla ${nombre}: ${lineas.join(' ')}`,
-    cuerpo,
-  })
+  return envolver({ ancho, alto, titulo: `${nombre}: ${lineas.join(' ')}`, cuerpo })
 }
 
 /* ─────────────────────────── Ilustración del teléfono ─────────────────────────── */
 
-function crearVistaPrevia() {
+function crearVistaPrevia(t) {
   const ancho = 230
   const alto = 268
   const ingresos = [22, 30, 26, 36, 30]
@@ -266,11 +346,11 @@ function crearVistaPrevia() {
   <rect x="93" y="17" width="44" height="9" rx="4.5" fill="${colores.verdeProfundo}"/>
 
   <g font-family="${tipografia}">
-    <text x="60" y="48" font-size="11" font-weight="800" fill="${colores.verdeProfundo}">Inicio</text>
+    <text x="60" y="48" font-size="11" font-weight="800" fill="${colores.verdeProfundo}">${escapar(t.vistaPrevia.pantalla)}</text>
   </g>
 
   <rect x="58" y="58" width="114" height="52" rx="12" fill="${colores.verde}"/>
-  <text x="68" y="74" font-family="${tipografia}" font-size="7.5" font-weight="700" letter-spacing="1.5" fill="${colores.menta}">SALDO</text>
+  <text x="68" y="74" font-family="${tipografia}" font-size="7.5" font-weight="700" letter-spacing="1.5" fill="${colores.menta}">${escapar(t.vistaPrevia.saldo)}</text>
   <rect x="68" y="82" width="62" height="10" rx="5" fill="${colores.mentaClaro}"/>
   <rect x="68" y="98" width="40" height="5" rx="2.5" fill="${colores.menta}" fill-opacity="0.5"/>
 
@@ -288,17 +368,12 @@ function crearVistaPrevia() {
   <rect x="58" y="228" width="114" height="16" rx="8" fill="${colores.superficie}" stroke="${colores.bordeClaro}"/>
   ${puntosNavegacion}`
 
-  return envolver({
-    ancho,
-    alto,
-    titulo: 'Ilustración de la pantalla de inicio: saldo, gráfica de ingresos y egresos, meta de ahorro y navegación inferior',
-    cuerpo,
-  })
+  return envolver({ ancho, alto, titulo: t.vistaPrevia.titulo, cuerpo })
 }
 
 /* ─────────────────────────── Pie ─────────────────────────── */
 
-function crearPie() {
+function crearPie(t) {
   const ancho = 1280
   const alto = 120
 
@@ -311,61 +386,42 @@ function crearPie() {
   const cuerpo = `
   <rect x="1" y="1" width="${ancho - 2}" height="${alto - 2}" rx="24" fill="url(#fondo)" stroke="${colores.verdeBorde}" stroke-width="2"/>
   <g font-family="${tipografia}" text-anchor="middle">
-    <text x="${ancho / 2}" y="54" font-size="28" font-weight="800" fill="${colores.textoClaro}">Proyecto en construcción</text>
-    <text x="${ancho / 2}" y="86" font-size="19" fill="${colores.menta}">Este documento se actualiza junto con la aplicación.</text>
+    <text x="${ancho / 2}" y="54" font-size="28" font-weight="800" fill="${colores.textoClaro}">${escapar(t.pie.grande)}</text>
+    <text x="${ancho / 2}" y="86" font-size="19" fill="${colores.menta}">${escapar(t.pie.linea)}</text>
   </g>
   <rect x="40" y="52" width="120" height="6" rx="3" fill="${colores.menta}" fill-opacity="0.35"/>
   <rect x="${ancho - 160}" y="52" width="120" height="6" rx="3" fill="${colores.menta}" fill-opacity="0.35"/>`
 
-  return envolver({
-    ancho,
-    alto,
-    titulo: 'Proyecto en construcción. Este documento se actualiza junto con la aplicación.',
-    defs,
-    cuerpo,
-  })
+  return envolver({ ancho, alto, titulo: t.pie.titulo, defs, cuerpo })
 }
 
 /* ─────────────────────────── Escritura de archivos ─────────────────────────── */
 
-const archivos = {
-  'banner.svg': crearBanner(),
-  'vista-previa.svg': crearVistaPrevia(),
-  'panorama.svg': crearPanorama(),
-  'titulo-que-es.svg': crearTitulo('Qué es', '01'),
-  'titulo-que-hace.svg': crearTitulo('Qué hace', '02'),
-  'titulo-herramientas.svg': crearTitulo('Herramientas', '03'),
-  'titulo-hoja-de-ruta.svg': crearTitulo('Hoja de ruta', '04'),
-  'pantalla-inicio.svg': crearTarjetaPantalla({
-    nombre: 'Inicio',
-    lineas: ['Saldo, ingresos y egresos del mes,', 'metas de ahorro y plan quincenal.'],
-    etiquetas: ['Saldo', 'Gráfica', 'Metas', 'Deudas'],
-    glifo: glifos.inicio,
-  }),
-  'pantalla-registrar.svg': crearTarjetaPantalla({
-    nombre: 'Registrar',
-    lineas: ['Un ingreso o egreso en pocos toques,', 'con los conceptos más usados primero.'],
-    etiquetas: ['Ingreso', 'Egreso', 'Abonos'],
-    glifo: glifos.registrar,
-  }),
-  'pantalla-movimientos.svg': crearTarjetaPantalla({
-    nombre: 'Movimientos',
-    lineas: ['El historial filtrado por mes y año,', 'para editar, eliminar o exportar.'],
-    etiquetas: ['Filtros', 'Editar', 'CSV'],
-    glifo: glifos.movimientos,
-  }),
-  'pantalla-ajustes.svg': crearTarjetaPantalla({
-    nombre: 'Ajustes',
-    lineas: ['Gastos fijos, conceptos, saldo, meta', 'de ahorro y deudas a tu medida.'],
-    etiquetas: ['Gastos fijos', 'Conceptos', 'Deudas'],
-    glifo: glifos.ajustes,
-  }),
-  'pie.svg': crearPie(),
+function crearArchivos(t) {
+  const [queEs, queHace, herramientas, hojaDeRuta] = t.secciones
+  const { inicio, registrar, movimientos, ajustes } = t.pantallas
+  return {
+    'banner.svg': crearBanner(t),
+    'vista-previa.svg': crearVistaPrevia(t),
+    'panorama.svg': crearPanorama(t),
+    'titulo-que-es.svg': crearTitulo(queEs, '01'),
+    'titulo-que-hace.svg': crearTitulo(queHace, '02'),
+    'titulo-herramientas.svg': crearTitulo(herramientas, '03'),
+    'titulo-hoja-de-ruta.svg': crearTitulo(hojaDeRuta, '04'),
+    'pantalla-inicio.svg': crearTarjetaPantalla({ ...inicio, glifo: glifos.inicio }),
+    'pantalla-registrar.svg': crearTarjetaPantalla({ ...registrar, glifo: glifos.registrar }),
+    'pantalla-movimientos.svg': crearTarjetaPantalla({ ...movimientos, glifo: glifos.movimientos }),
+    'pantalla-ajustes.svg': crearTarjetaPantalla({ ...ajustes, glifo: glifos.ajustes }),
+    'pie.svg': crearPie(t),
+  }
 }
 
-mkdirSync(carpetaDestino, { recursive: true })
-for (const [nombre, contenido] of Object.entries(archivos)) {
-  writeFileSync(join(carpetaDestino, nombre), contenido, 'utf8')
-  console.log(`  ${nombre}`)
+for (const [idioma, t] of Object.entries(textos)) {
+  const carpeta = join(carpetaDestino, idioma)
+  mkdirSync(carpeta, { recursive: true })
+  const archivos = crearArchivos(t)
+  for (const [nombre, contenido] of Object.entries(archivos)) {
+    writeFileSync(join(carpeta, nombre), contenido, 'utf8')
+  }
+  console.log(`${idioma}: ${Object.keys(archivos).length} archivos en ${carpeta}`)
 }
-console.log(`\n${Object.keys(archivos).length} archivos en ${carpetaDestino}`)

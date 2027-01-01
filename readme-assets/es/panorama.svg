@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 250" width="1280" height="250" role="img" aria-labelledby="titulo">
-  <title id="titulo">Estado: en desarrollo. Pensada para usarse con una sola mano. Misión: reemplazar el Excel personal.</title>
+  <title id="titulo">Estado: en desarrollo. Pensada para usarse con una sola mano. Misión: conocer tu dinero.</title>
   
   
   <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
@@ -20,7 +20,7 @@
     <circle cx="436" cy="56" r="6" fill="#A7F3D0"/>
     <text x="458" y="61" font-size="14" font-weight="700" letter-spacing="3.5" fill="#A7F3D0" fill-opacity="0.85">PENSADA PARA</text>
     <text x="430" y="128" font-size="32" font-weight="800" fill="#ECFDF5">Una sola mano</text>
-    <text x="430" y="170" font-size="19" fill="#A7F3D0">iPhone, Safari y sin App Store,</text>
+    <text x="430" y="170" font-size="19" fill="#A7F3D0">Primero el celular, instalable y</text>
     <text x="430" y="198" font-size="19" fill="#A7F3D0">con o sin conexión a internet.</text>
   </g>
   <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
@@ -29,7 +29,7 @@
     <circle cx="886" cy="56" r="13" fill="#A7F3D0" fill-opacity="0.25"/>
     <circle cx="886" cy="56" r="6" fill="#A7F3D0"/>
     <text x="908" y="61" font-size="14" font-weight="700" letter-spacing="3.5" fill="#A7F3D0" fill-opacity="0.85">MISIÓN</text>
-    <text x="880" y="128" font-size="32" font-weight="800" fill="#ECFDF5">Reemplazar el Excel</text>
+    <text x="880" y="128" font-size="32" font-weight="800" fill="#ECFDF5">Conocer tu dinero</text>
     <text x="880" y="170" font-size="19" fill="#A7F3D0">Registrar un gasto en segundos</text>
     <text x="880" y="198" font-size="19" fill="#A7F3D0">y ver el panorama completo.</text>
   </g>

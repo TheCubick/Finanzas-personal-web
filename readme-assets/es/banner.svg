@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-labelledby="titulo">
-  <title id="titulo">Finanzas Personal, PWA para iPhone: ingresos, egresos, deudas y ahorro en un solo lugar</title>
+  <title id="titulo">Ahorrita, una app de finanzas personales: ahorra poquito, crece mucho</title>
   <defs>
     <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#064E3B"/>
@@ -25,10 +25,10 @@
   <rect x="2" y="2" width="1276" height="336" rx="26" fill="none" stroke="#1C7A55" stroke-width="2"/>
 
   <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
-    <text x="72" y="104" font-size="18" font-weight="700" letter-spacing="5" fill="#A7F3D0">// PWA PARA iPHONE</text>
+    <text x="72" y="104" font-size="18" font-weight="700" letter-spacing="5" fill="#A7F3D0">// APP DE FINANZAS PERSONALES</text>
     <rect x="72" y="124" width="56" height="5" rx="2.5" fill="#A7F3D0"/>
-    <text x="72" y="204" font-size="68" font-weight="800" fill="#ECFDF5">Finanzas Personal</text>
-    <text x="72" y="252" font-size="24" fill="#A7F3D0">Ingresos, egresos, deudas y ahorro en un solo lugar.</text>
+    <text x="72" y="204" font-size="84" font-weight="800" fill="#ECFDF5">Ahorrita</text>
+    <text x="72" y="252" font-size="26" fill="#A7F3D0">Ahorra poquito, crece mucho.</text>
   </g>
 
   <rect x="800" y="48" width="400" height="244" rx="24" fill="#A7F3D0" fill-opacity="0.08" stroke="#A7F3D0" stroke-opacity="0.25" stroke-width="1.5"/>

@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import { usarIdioma } from '../i18n/ContextoIdioma'
 import { IconoCerrar } from './Iconos'
 
 const SELECTOR_ENFOCABLES =
@@ -14,6 +15,7 @@ export default function HojaInferior({ titulo, alCerrar, children }) {
   const refHoja = useRef(null)
   const refAlCerrar = useRef(alCerrar)
   const idTitulo = useId()
+  const { t } = usarIdioma()
 
   useEffect(() => {
     refAlCerrar.current = alCerrar
@@ -75,7 +77,7 @@ export default function HojaInferior({ titulo, alCerrar, children }) {
           <button
             type="button"
             onClick={alCerrar}
-            aria-label="Cerrar"
+            aria-label={t('comun.cerrar')}
             className="flex size-12 items-center justify-center rounded-full text-tinta-suave transition-colors hover:bg-superficie-variante active:bg-superficie-variante"
           >
             <IconoCerrar width={24} height={24} />

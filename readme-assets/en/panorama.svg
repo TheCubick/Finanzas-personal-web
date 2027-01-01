@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 250" width="1280" height="250" role="img" aria-labelledby="titulo">
+  <title id="titulo">Status: in development. Built for one-handed use. Mission: know your money.</title>
+  
+  
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <rect x="1" y="1" width="378" height="248" rx="24" fill="#064E3B" stroke="#1C7A55" stroke-width="2"/>
+    <circle cx="330" cy="60" r="70" fill="#A7F3D0" fill-opacity="0.05"/>
+    <circle cx="36" cy="56" r="13" fill="#F59E42" fill-opacity="0.25"/>
+    <circle cx="36" cy="56" r="6" fill="#F59E42"/>
+    <text x="58" y="61" font-size="14" font-weight="700" letter-spacing="3.5" fill="#A7F3D0" fill-opacity="0.85">STATUS</text>
+    <text x="30" y="128" font-size="32" font-weight="800" fill="#ECFDF5">In development</text>
+    <text x="30" y="170" font-size="19" fill="#A7F3D0">Updated with every</text>
+    <text x="30" y="198" font-size="19" fill="#A7F3D0">version of the project.</text>
+  </g>
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <rect x="401" y="1" width="428" height="248" rx="24" fill="#064E3B" stroke="#1C7A55" stroke-width="2"/>
+    <circle cx="780" cy="60" r="70" fill="#A7F3D0" fill-opacity="0.05"/>
+    <circle cx="436" cy="56" r="13" fill="#A7F3D0" fill-opacity="0.25"/>
+    <circle cx="436" cy="56" r="6" fill="#A7F3D0"/>
+    <text x="458" y="61" font-size="14" font-weight="700" letter-spacing="3.5" fill="#A7F3D0" fill-opacity="0.85">BUILT FOR</text>
+    <text x="430" y="128" font-size="32" font-weight="800" fill="#ECFDF5">One-handed use</text>
+    <text x="430" y="170" font-size="19" fill="#A7F3D0">Phone first, installable and</text>
+    <text x="430" y="198" font-size="19" fill="#A7F3D0">usable with or without internet.</text>
+  </g>
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <rect x="851" y="1" width="428" height="248" rx="24" fill="#064E3B" stroke="#1C7A55" stroke-width="2"/>
+    <circle cx="1230" cy="60" r="70" fill="#A7F3D0" fill-opacity="0.05"/>
+    <circle cx="886" cy="56" r="13" fill="#A7F3D0" fill-opacity="0.25"/>
+    <circle cx="886" cy="56" r="6" fill="#A7F3D0"/>
+    <text x="908" y="61" font-size="14" font-weight="700" letter-spacing="3.5" fill="#A7F3D0" fill-opacity="0.85">MISSION</text>
+    <text x="880" y="128" font-size="32" font-weight="800" fill="#ECFDF5">Know your money</text>
+    <text x="880" y="170" font-size="19" fill="#A7F3D0">Log a spend in seconds and</text>
+    <text x="880" y="198" font-size="19" fill="#A7F3D0">see the whole picture.</text>
+  </g>
+</svg>

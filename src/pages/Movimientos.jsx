@@ -6,6 +6,7 @@ import FormularioMovimiento from '../components/FormularioMovimiento'
 import HojaInferior from '../components/HojaInferior'
 import { IconoBandeja, IconoDescarga, IconoMas } from '../components/Iconos'
 import { usarFinanzas } from '../context/ContextoFinanzas'
+import { usarIdioma } from '../i18n/ContextoIdioma'
 import { MESES, TIPO_EGRESO, TIPO_INGRESO } from '../constantes'
 import { sumarMontos } from '../utils/calculos'
 import { describirError } from '../utils/errores'
@@ -18,6 +19,7 @@ const TAMANO_PAGINA = 50
 
 export default function Movimientos({ alNavegar }) {
   const { movimientos, editarMovimiento, eliminarMovimiento, mostrarAviso } = usarFinanzas()
+  const { t, etiquetaDato } = usarIdioma()
 
   // Abre en el mes actual; si aún no tiene movimientos, en el mes del movimiento más reciente.
   const [periodoInicial] = useState(() => {
@@ -60,17 +62,17 @@ export default function Movimientos({ alNavegar }) {
 
   async function exportar() {
     if (filtrados.length === 0) {
-      mostrarAviso('No hay movimientos para exportar en este periodo.', 'error')
+      mostrarAviso(t('movimientos.exportar_vacio'), 'error')
       return
     }
-    const sufijo = [anio === TODOS ? 'todos' : anio, mes === TODOS ? null : mes.toLowerCase()]
+    const sufijo = [anio === TODOS ? t('comun.todos').toLowerCase() : anio, mes === TODOS ? null : etiquetaDato(mes).toLowerCase()]
       .filter(Boolean)
       .join('-')
     setExportando(true)
     try {
-      await exportarCsv(filtrados, `movimientos-${sufijo}.csv`)
+      await exportarCsv(filtrados, `${t('movimientos.archivo')}-${sufijo}.csv`)
     } catch (error) {
-      mostrarAviso(describirError(error, 'No se pudo exportar el archivo.'), 'error')
+      mostrarAviso(describirError(error, t('movimientos.exportar_error')), 'error')
     } finally {
       setExportando(false)
     }
@@ -79,24 +81,26 @@ export default function Movimientos({ alNavegar }) {
   return (
     <div className="space-y-4">
       <header className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Movimientos</h1>
+        <h1 className="text-2xl font-bold">{t('movimientos.titulo')}</h1>
         <Boton variante="contorno" icono={IconoDescarga} cargando={exportando} onClick={exportar}>
-          Exportar CSV
+          {t('movimientos.exportar')}
         </Boton>
       </header>
 
       <div className="grid grid-cols-2 gap-3">
         <CampoSeleccion
-          etiqueta="Mes"
+          etiqueta={t('movimientos.mes')}
           valor={mes}
           alCambiar={alCambiarFiltro(cambiarMes)}
           opciones={[TODOS, ...MESES]}
+          etiquetar={etiquetaDato}
         />
         <CampoSeleccion
-          etiqueta="Año"
+          etiqueta={t('movimientos.anio')}
           valor={anio}
           alCambiar={alCambiarFiltro(cambiarAnio)}
           opciones={[TODOS, ...anios.map(String)]}
+          etiquetar={etiquetaDato}
         />
       </div>
 
@@ -104,7 +108,7 @@ export default function Movimientos({ alNavegar }) {
         <span className="font-semibold text-primario">
           + {formatearMoneda(sumarMontos(filtrados, TIPO_INGRESO))}
         </span>
-        <span className="text-tinta-suave">{filtrados.length} mov.</span>
+        <span className="text-tinta-suave">{t('movimientos.cantidad', filtrados.length)}</span>
         <span className="font-semibold text-peligro-texto">
           − {formatearMoneda(sumarMontos(filtrados, TIPO_EGRESO))}
         </span>
@@ -114,11 +118,11 @@ export default function Movimientos({ alNavegar }) {
         <div className="rounded-tarjeta border border-dashed border-contorno">
           <EstadoVacio
             icono={IconoBandeja}
-            titulo="Sin movimientos en este periodo"
-            texto="Cambia el mes o el año, o registra un movimiento nuevo."
+            titulo={t('movimientos.vacio_titulo')}
+            texto={t('movimientos.vacio_texto')}
           >
             <Boton variante="tonal" icono={IconoMas} onClick={() => alNavegar('registrar')}>
-              Registrar movimiento
+              {t('inicio.registrar')}
             </Boton>
           </EstadoVacio>
         </div>
@@ -139,17 +143,17 @@ export default function Movimientos({ alNavegar }) {
               anchoCompleto
               onClick={() => cambiarPagina(String(pagina + 1))}
             >
-              Ver más ({filtrados.length - visibles.length} restantes)
+              {t('movimientos.ver_mas', filtrados.length - visibles.length)}
             </Boton>
           )}
         </>
       )}
 
       {movimientoEnEdicion && (
-        <HojaInferior titulo="Editar movimiento" alCerrar={() => setMovimientoEnEdicion(null)}>
+        <HojaInferior titulo={t('movimientos.editar_titulo')} alCerrar={() => setMovimientoEnEdicion(null)}>
           <FormularioMovimiento
             valorInicial={movimientoEnEdicion}
-            textoBoton="Guardar cambios"
+            textoBoton={t('movimientos.guardar_cambios')}
             alEnviar={async (campos) => {
               await editarMovimiento(movimientoEnEdicion, campos)
               setMovimientoEnEdicion(null)
@@ -166,6 +170,7 @@ export default function Movimientos({ alNavegar }) {
 }
 
 function FilaMovimiento({ movimiento, alTocar }) {
+  const { t, etiquetaDato } = usarIdioma()
   const esIngreso = movimiento.tipo === TIPO_INGRESO
   return (
     <li>
@@ -174,15 +179,15 @@ function FilaMovimiento({ movimiento, alTocar }) {
         onClick={alTocar}
         className="flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left transition-colors duration-150 ease-estandar hover:bg-fondo active:bg-fondo"
       >
-        <span className="sr-only">Editar </span>
+        <span className="sr-only">{t('movimientos.editar_sr')}</span>
         <span
           className={`size-2.5 shrink-0 rounded-full ${esIngreso ? 'bg-primario' : 'bg-peligro'}`}
           aria-hidden
         />
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-medium">{movimiento.concepto || movimiento.categoria}</span>
+          <span className="block truncate font-medium">{etiquetaDato(movimiento.concepto || movimiento.categoria)}</span>
           <span className="block truncate text-xs text-tinta-suave">
-            {movimiento.concepto ? `${movimiento.categoria} · ` : ''}
+            {movimiento.concepto ? `${etiquetaDato(movimiento.categoria)} · ` : ''}
             {formatearFechaCorta(movimiento.fecha)}
           </span>
         </span>
